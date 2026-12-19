@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboard Link-Loss Autonomy for Medical VTOLs</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1f8;
+      --border: #d8e0e8;
+      --warn-bg: #fff8e6;
+      --warn-ink: #7a5200;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b2d4d 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 4rem 1.5rem 3.5rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    header p.tagline {
+      font-size: 1.15rem;
+      color: #dce9f5;
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.22);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 2.5rem 1.5rem 3.5rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    .tbd {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid #f0d58c;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.05rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .video-placeholder {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .stage {
+      background: var(--accent-soft);
+      border: 1px solid #c4daec;
+      border-radius: 8px;
+      padding: 0.9rem;
+    }
+
+    .stage strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stage span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .plot-wrap {
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .plot-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.65rem 0.9rem;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: var(--bg);
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="eyebrow">Conrad Challenge China 2026–2027 · Aerospace &amp; Aviation</div>
+      <h1>Onboard Companion Autonomy Software for VTOL Drones</h1>
+      <p class="tagline">Self-reliant drone autonomy when radio links drop.</p>
+      <nav aria-label="Page sections">
+        <a href="#demo">Demo Video</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#results">Simulation Results</a>
+        <a href="#hardware">VTOL Specs</a>
+        <a href="#roadmap">Team &amp; Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="problem">
+      <h2>Operational Problem</h2>
+      <p>
+        Medical drone corridors in Hong Kong—such as Cyberport to St John Hospital on Cheung Chau—cross
+        open sea channels and terrain-shadowed ridges around Pok Fu Lam, Lamma Island, and Cheung Chau.
+        Radio dropouts force operators to rely on conservative aborts or basic Return-to-Launch routines
+        that do not check segment-by-segment wind energy margins against terrain clearance.
+      </p>
+      <p>
+        Our companion-computer autonomy stack treats radio link loss as a bounded, recoverable event
+        using inspectable physics constraints built for Beyond Visual Line of Sight (BVLOS) safety review
+        by proprietary drone operators, public hospital networks, and diagnostic labs.
+      </p>
+    </section>
+
+    <section id="demo">
+      <h2>Innovation Video</h2>
+      <!-- Replace this placeholder div with your YouTube/Vimeo iframe embed once edited -->
+      <div class="video-placeholder">
+        <strong>3–5 Minute Demo &amp; Pitch Video</strong>
+        <p><span class="tbd">[TBD: Embed final Innovation Video link]</span></p>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Deterministic Autonomy Pipeline</h2>
+      <p>
+        Low-level attitude and airspeed stabilization remain on the flight controller's native PID loops,
+        while the companion computer communicates over MAVLink and triggers contingency replanning once
+        upon Ground Control Station (GCS) heartbeat timeout.
+      </p>
+      <div class="pipeline">
+        <div class="stage">
+          <strong>1. Heartbeat Watchdog</strong>
+          <span>Triggers once after 6.0 s without a GCS heartbeat; active compute steps from 7.0 W to 15.0 W.</span>
+        </div>
+        <div class="stage">
+          <strong>2. Terrain-Masked A*</strong>
+          <span>120 × 80 grid (100.0 m cells) at 140.0 m MSL with a hard 30.0 m AGL floor and corner-cut guard.</span>
+        </div>
+        <div class="stage">
+          <strong>3. Wind-Triangle Check</strong>
+          <span>Integrates segment groundspeed at 15.0 m/s airspeed and 335.0 W draw; requires &ge; 1.25× energy.</span>
+        </div>
+        <div class="stage">
+          <strong>4. SLSQP MPC Tracker</strong>
+          <span>5-step (10.0 s) lookahead at dt = 2.0 s, &plusmn;3.0 m/s&sup2; accel bounds, and 18.0 m/s norm cap.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>MVP Simulation Results</h2>
+      <p>
+        Evaluated on a 2D constant-altitude kinematic simulation of the 12 km × 8 km East Lamma Channel
+        corridor with synthetic Gaussian terrain peaks, steady wind, and 185.0 Wh at launch (out of a
+        280.0 Wh 6S pack; 320.0 W modeled cruise power). Heartbeat dropout begins after t = 50.0 s and
+        trips the 6.0 s watchdog at step 27 (t = 54.0 s).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario (185.0 Wh at launch)</th>
+              <th>Autonomous Decision</th>
+              <th>Replan Latency</th>
+              <th>Min Clearance</th>
+              <th>Remaining Energy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Moderate wind (-3.0 m/s)</td>
+              <td>CONTINUE_TO_HOSPITAL</td>
+              <td>82.1 ms</td>
+              <td>81.2 m AGL</td>
+              <td>71.6 Wh</td>
+            </tr>
+            <tr>
+              <td>Strong headwind (-10.5 m/s)</td>
+              <td>DIVERT &rarr; SLZ_Cyberport_Waterfront</td>
+              <td>210.5 ms</td>
+              <td>62.8 m AGL</td>
+              <td>131.4 Wh</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plot-wrap">
+        <img src="prototype_link_loss.png" alt="Simulated Cyberport to Cheung Chau VTOL link-loss trajectories under moderate wind and strong headwind" />
+        <div class="caption">
+          Synthetic East Lamma Channel corridor comparing hospital continuation (-3.0 m/s wind) against
+          automatic diversion to Cyberport Waterfront Safe Landing Zone (-10.5 m/s headwind).
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <h2>Prototype VTOL Specifications</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Airframe configuration</td>
+              <td>Small fixed-wing / multirotor VTOL <span class="tbd">[TBD: wingspan &amp; material]</span></td>
+            </tr>
+            <tr>
+              <td>Takeoff mass &amp; medical payload</td>
+              <td><span class="tbd">[TBD: takeoff mass kg / payload kg]</span></td>
+            </tr>
+            <tr>
+              <td>Battery pack</td>
+              <td><span class="tbd">[TBD: cells, mAh, usable Wh]</span></td>
+            </tr>
+            <tr>
+              <td>Companion compute power budget</td>
+              <td>7.0 W idle / 15.0 W active replanning (modeled)</td>
+            </tr>
+            <tr>
+              <td>Unit companion hardware BOM</td>
+              <td><span class="tbd">[TBD: unit cost in HKD]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>Team &amp; Phase 2 Roadmap</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Team Roles</h3>
+          <ul>
+            <li><strong>Victor Fung:</strong> Onboard autonomy software, A* replanner, MPC tracker</li>
+            <li><strong>Tiger Li:</strong> VTOL airframe design, manufacturing, propulsion sizing, and hardware integration.</li>
+            <li><strong>Sam Cheung:</strong> Hardware supplies, outreach, auditing.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Next Milestones (Toward Feb 27, 2027)</h3>
+          <ul>
+            <li>Props-off MAVLink <code>MAV_TYPE_GCS</code> heartbeat timeout bench test.</li>
+            <li>Stock Return-to-Launch baseline comparison under -10.5 m/s headwind.</li>
+            <li>Hong Kong Lands Department 5 m Digital Terrain Model integration.</li>
+            <li>VTOL transition/climb power spikes, PX4 SITL testing, and dynamic bird geofencing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Daedalus Labs. All rights reserved.
+  </footer>
+</body>
+</html>
