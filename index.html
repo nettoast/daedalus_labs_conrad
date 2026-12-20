@@ -297,16 +297,16 @@
       </p>
       <div class="pipeline">
         <div class="stage">
-          <strong>1. Heartbeat Watchdog</strong>
+          <strong>1. GCS Radio Link Monitor</strong>
           <span>Triggers once after 6.0 s without a GCS heartbeat; active compute steps from 7.0 W to 15.0 W.</span>
         </div>
         <div class="stage">
-          <strong>2. Terrain-Masked A*</strong>
+          <strong>2. A* pathfinding algorithm</strong>
           <span>120 × 80 grid (100.0 m cells) at 140.0 m MSL with a hard 30.0 m AGL floor and corner-cut guard.</span>
         </div>
         <div class="stage">
-          <strong>3. Wind-Triangle Check</strong>
-          <span>Integrates segment groundspeed at 15.0 m/s airspeed and 335.0 W draw; requires &ge; 1.25× energy.</span>
+          <strong>3. Wind-Triangle Energy Calculation</strong>
+          <span>Integrates segment groundspeed at 15.0 m/s airspeed and 335.0 W draw; requires &ge; 1.25× energy to consider for path.</span>
         </div>
         <div class="stage">
           <strong>4. SLSQP MPC Tracker</strong>
@@ -320,8 +320,8 @@
       <p>
         Evaluated on a 2D constant-altitude kinematic simulation of the 12 km × 8 km East Lamma Channel
         corridor with synthetic Gaussian terrain peaks, steady wind, and 185.0 Wh at launch (out of a
-        280.0 Wh 6S pack; 320.0 W modeled cruise power). Heartbeat dropout begins after t = 50.0 s and
-        trips the 6.0 s watchdog at step 27 (t = 54.0 s).
+        280.0 Wh 6S pack; 320.0 W modeled cruise power). Radio link drops out after t = 50.0 s and
+        trips the 6.0 s timeout link at step 27 (t = 54.0 s).
       </p>
       <div class="table-wrap">
         <table>
