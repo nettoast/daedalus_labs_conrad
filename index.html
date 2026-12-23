@@ -322,13 +322,13 @@
         Metrics were evaluated on a 2D constant-altitude simulation of the 12 km × 8 km East Lamma Channel
         corridor with synthetic Gaussian terrain peaks, steady wind, and 185.0 Wh at launch (out of a
         280.0 Wh 6S pack; 320.0 W modeled cruise power). Radio link drops out after t = 50.0 s (letting the 
-        last radio signal through at t = 48.0s) and triggers the 6.0 s timeout link at step 27 (t = 54.0 s).
+        last radio signal through at t = 48.0s) and triggers the 6.0 s timeout link at step 27 (t = 54.0 s). 
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Scenario (185.0 Wh at launch)</th>
+              <th>Scenario</th>
               <th>Autonomous Decision</th>
               <th>Replan Latency</th>
               <th>Min Clearance</th>
@@ -384,7 +384,12 @@
       <div class="plot-wrap">
         <img src="https://nettoast.github.io/daedalus_labs_conrad/Radio%20Link%20Loss%20Simulation%20Prototype.png" alt="Simulated Cyberport to Cheung Chau VTOL link-loss trajectories under moderate wind and strong headwind" />
         <div class="caption">
-          A graph showing all six simulations from the above table, including the difference between diversion to closest SLZ and continuation at a dropout time of 820s.
+          A graph showing all six simulations from the above table, including the difference between diversion to closest SLZ and continuation at a dropout time of 820s. 
+          This image, as well as all above data, is reproducible via our documented Python simulation and verification stack (available to judges at request). 
+          The fifth and sixth results show that our (hybrid) model can actively decide to continue to the hospital, even though it uses up more energy than diverting to the nearest SLZ.
+          Note: Under the -10.5 m/s headwind, Hybrid late drop (820s) finishes with 1.7 Wh more remaining battery than Blind Continue (50s) (56.7 Wh vs. 55.0 Wh) because the aircraft spends
+          770 s longer in the idle compute before stepping up to active power ((15 - 7) W × 770 s / 3600 = 1.71 Wh).
+
         </div>
       </div>
     </section>
@@ -402,7 +407,7 @@
           <tbody>
             <tr>
               <td>Airframe configuration</td>
-              <td>Small fixed-wing / multirotor VTOL, wingspan 63cm, lightweight PLA</span></td>
+              <td>Small fixed-wing / multirotor VTOL, wingspan 63cm, lightweight PLA</td>
             </tr>
             <tr>
               <td>Takeoff mass &amp; medical payload</td>
