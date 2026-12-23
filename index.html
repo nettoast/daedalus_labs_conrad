@@ -265,17 +265,17 @@
 
   <main class="container">
     <section id="problem">
-      <h2>Operational Problem</h2>
+      <h2>Our Problem</h2>
       <p>
-        Medical drone corridors in Hong Kong—such as Cyberport to St John Hospital on Cheung Chau—cross
-        open sea channels and terrain-shadowed ridges around Pok Fu Lam, Lamma Island, and Cheung Chau.
-        Radio dropouts force operators to rely on conservative aborts or basic Return-to-Launch routines
-        that do not check segment-by-segment wind energy margins against terrain clearance.
+        Thousands of people in Hong Kong and hundreds of thousands to millions globally live on outlying islands, far from the mainland. 
+        For these people, urgent medical resources such as blood and antivenom are a large struggle. Drone delivery systems 
+        (like Hong Kong's emerging Cyberport to Cheung Chau route) mainly rely on a continuous radio signal to operate. 
+        Radio dropouts force operators to rely on conservative aborts or basic Return-to-Launch routines, both of which delay these medical resources
+        from reaching their target patients in time, possibly being the factor that determines whether they survive or not.
       </p>
       <p>
-        Our companion-computer autonomy stack treats radio link loss as a bounded, recoverable event
-        using inspectable physics constraints built for Beyond Visual Line of Sight (BVLOS) safety review
-        by proprietary drone operators, public hospital networks, and diagnostic labs.
+        We don't want someone's life to depend on whether the radio link stays alive. Our companion autonomy software for aircraft treats radio link loss
+        as a bounded, recoverable event - giving both the drone and the patient a second chance.
       </p>
     </section>
 
@@ -289,20 +289,21 @@
     </section>
 
     <section id="architecture">
-      <h2>Deterministic Autonomy Pipeline</h2>
+      <h2>Our Innovation</h2>
       <p>
-        Low-level attitude and airspeed stabilization remain on the flight controller's native PID loops,
-        while the companion computer communicates over MAVLink and triggers contingency replanning once
-        upon Ground Control Station (GCS) heartbeat timeout.
+        We have built a proprietary decision-making software alongside a custom subscale VTOL drone to determine when a drone is able to autonomously continue
+        to its destination, or if it does not have enough energy to do so. This way, a medical drone can push all the way to an island clinic without human input up until its
+        last breath, potentially giving a patient another one. 
       </p>
       <div class="pipeline">
         <div class="stage">
           <strong>1. GCS Radio Link Monitor</strong>
-          <span>Triggers once after 6.0 s without a GCS heartbeat; active compute steps from 7.0 W to 15.0 W.</span>
+          <span>Triggers once after 6.0 s of GCS or radio silence, active compute steps from 7.0 W to 15.0 W.</span>
         </div>
         <div class="stage">
-          <strong>2. A* pathfinding algorithm</strong>
-          <span>120 × 80 grid (100.0 m cells) at 140.0 m MSL with a hard 30.0 m AGL floor and corner-cut guard.</span>
+          <strong>2. Terrain-based A* pathfinding algorithm</strong>
+          <span>120 × 80 grid (100.0 m cells) at 140.0 m MSL with a hard 30.0 m AGL floor and terrain built in, allowing each candidate path to
+          take elevation energy cost into account.</span>
         </div>
         <div class="stage">
           <strong>3. Wind-Triangle Energy Calculation</strong>
@@ -318,10 +319,10 @@
     <section id="results">
       <h2>MVP Simulation Results</h2>
       <p>
-        Evaluated on a 2D constant-altitude kinematic simulation of the 12 km × 8 km East Lamma Channel
+        Metrics were evaluated on a 2D constant-altitude simulation of the 12 km × 8 km East Lamma Channel
         corridor with synthetic Gaussian terrain peaks, steady wind, and 185.0 Wh at launch (out of a
-        280.0 Wh 6S pack; 320.0 W modeled cruise power). Radio link drops out after t = 50.0 s and
-        trips the 6.0 s timeout link at step 27 (t = 54.0 s).
+        280.0 Wh 6S pack; 320.0 W modeled cruise power). Radio link drops out after t = 50.0 s (letting the 
+        last radio signal through at t = 48.0s) and triggers the 6.0 s timeout link at step 27 (t = 54.0 s).
       </p>
       <div class="table-wrap">
         <table>
@@ -401,7 +402,7 @@
           <tbody>
             <tr>
               <td>Airframe configuration</td>
-              <td>Small fixed-wing / multirotor VTOL <span class="tbd">[TBD: wingspan &amp; material]</span></td>
+              <td>Small fixed-wing / multirotor VTOL, wingspan 63cm, lightweight PLA</span></td>
             </tr>
             <tr>
               <td>Takeoff mass &amp; medical payload</td>
@@ -409,15 +410,15 @@
             </tr>
             <tr>
               <td>Battery pack</td>
-              <td><span class="tbd">[TBD: cells, mAh, usable Wh]</span></td>
+              <td><span class="tbd">1 x 6S 4000 mAh 60C LiPo, 88.80 usable Wh</span></td>
             </tr>
             <tr>
-              <td>Companion compute power budget</td>
+              <td>Active compute power budget</td>
               <td>7.0 W idle / 15.0 W active replanning (modeled)</td>
             </tr>
             <tr>
-              <td>Unit companion hardware BOM</td>
-              <td><span class="tbd">[TBD: unit cost in HKD]</span></td>
+              <td>Unit companion hardware cost</td>
+              <td><span class="tbd">est. HK$1,500-HK$2,000 </span></td>
             </tr>
           </tbody>
         </table>
@@ -438,10 +439,10 @@
         <div class="card">
           <h3>Next Milestones (Toward Feb 27, 2027)</h3>
           <ul>
-            <li>Props-off MAVLink <code>MAV_TYPE_GCS</code> heartbeat timeout bench test.</li>
-            <li>Stock Return-to-Launch baseline comparison under -10.5 m/s headwind.</li>
+            <li>Props-off MAVLink <code>MAV_TYPE_GCS</code> heartbeat timeout bench test on Pixhawk 6C Mini flight controller.</li>
             <li>Hong Kong Lands Department 5 m Digital Terrain Model integration.</li>
-            <li>VTOL transition/climb power spikes, PX4 SITL testing, and dynamic bird geofencing.</li>
+            <li>VTOL transition/climb power spikes, PX4 SITL testing.</li>
+            <li>Computer vision integration to allow drone to react to flying objects like birds.</li>
           </ul>
         </div>
       </div>
