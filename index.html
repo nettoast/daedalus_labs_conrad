@@ -251,8 +251,8 @@
   <header>
     <div class="container">
       <div class="eyebrow">Conrad Challenge China 2026–2027 · Aerospace &amp; Aviation</div>
-      <h1>Pheidippides: Onboard Companion Autonomy Software for Medical Drones</h1>
-      <p class="tagline">Self-reliant drone autonomy when radio links drop.</p>
+      <h1>Pheidippides: Autonomy Software for Medical Drones</h1>
+      <p class="tagline">Self-reliant drone autonomy even when radio links fail.</p>
       <nav aria-label="Page sections">
         <a href="#demo">Demo Video</a>
         <a href="#architecture">Architecture</a>
@@ -268,8 +268,8 @@
       <h2>Our Problem</h2>
       <p>
         Thousands of people in Hong Kong and hundreds of thousands to millions globally live on outlying islands, far from the mainland. 
-        For these people, urgent medical resources such as blood and antivenom are a large struggle. Drone delivery systems 
-        (like Hong Kong's emerging Cyberport to Cheung Chau route) mainly rely on a continuous radio signal to operate. 
+        For these people, urgent medical resources such as blood and antivenom are a large struggle. Emerging drone delivery systems 
+        (like Hong Kong's Cyberport to Cheung Chau route) mainly rely on a continuous radio signal to operate. 
         Radio dropouts force operators to rely on conservative aborts or basic Return-to-Launch routines, both of which delay these medical resources
         from reaching their target patients in time, possibly being the factor that determines whether they survive or not.
       </p>
@@ -387,7 +387,7 @@
         <div class="caption">
           A graph showing all six simulations from the above table, including the difference between diversion to closest SLZ and continuation at a dropout time of 820s. 
           This image, as well as all above data, is reproducible via our documented Python simulation and verification stack (available to judges at request). 
-          The fifth and sixth results show that our (hybrid) model can actively decide to continue to the hospital, even though it uses up more energy than diverting to the nearest SLZ.
+          The fifth and sixth results show that our (hybrid) model can actively decide to continue to the hospital, even though it uses up more energy than diverting to the nearest SLZ (Safe Landing Zone).
           Note: Under the -10.5 m/s headwind, Hybrid late drop (820s) finishes with 1.7 Wh more remaining battery than Blind Continue (50s) (56.7 Wh vs. 55.0 Wh) because the aircraft spends
           770 s longer in the idle compute before stepping up to active power ((15 - 7) W × 770 s / 3600 = 1.71 Wh).
 
